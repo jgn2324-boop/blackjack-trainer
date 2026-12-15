@@ -1,119 +1,143 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10352a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BJ Trainer">
 <title>Blackjack Move Memory Game</title>
 <style>
-:root{--bg:#071b14;--felt:#047857;--felt2:#065f46;--panel:#111827;--gold:#fbbf24;--green:#22c55e;--red:#ef4444;--blue:#2563eb;--purple:#7c3aed}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#021c18,#064e3b);color:white;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif;padding:10px}
-.app{max-width:950px;margin:auto}.top,.panel{background:rgba(17,24,39,.94);border-radius:20px;padding:14px;box-shadow:0 18px 38px rgba(0,0,0,.35)}
-.top{border:2px solid rgba(251,191,36,.45)}h1{font-size:25px;margin:0 0 5px}.small{font-size:13px;color:#cbd5e1;line-height:1.35}
-.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mode{background:#0f172a;color:white;border:1px solid #334155}.mode.active{background:var(--purple);border-color:#c4b5fd}
-.score{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.score div{background:#020617;border-radius:12px;padding:10px;text-align:center}.score b{display:block;font-size:22px;color:var(--gold)}
-.table{position:relative;overflow:hidden;margin:12px 0;border:12px solid #3b2414;border-radius:34px;background:radial-gradient(circle,rgba(255,255,255,.1),transparent 45%),linear-gradient(140deg,var(--felt),var(--felt2));min-height:430px;padding:12px 8px;box-shadow:inset 0 0 35px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.45)}
-.table:before{content:"MEMORY DRILL";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:32px;font-weight:900;color:rgba(255,255,255,.12);letter-spacing:.08em;white-space:nowrap}
-.area{text-align:center;position:relative;z-index:2;margin:12px 0}.label{display:inline-block;background:rgba(0,0,0,.35);padding:6px 14px;border-radius:999px;font-weight:900}
-.row{min-height:118px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0}
-.card{width:76px;height:108px;background:#fffaf0;color:#111827;border:2px solid #e5e7eb;border-radius:12px;position:relative;font-weight:900;box-shadow:0 10px 18px rgba(0,0,0,.4);animation:deal .35s ease both}
-.corner{position:absolute;top:7px;left:8px;font-size:18px;line-height:.92;text-align:center}.center{height:100%;display:flex;align-items:center;justify-content:center;font-size:40px}.redcard{color:#dc2626}.blackcard{color:#111827}
-@keyframes deal{from{opacity:0;transform:translate(110px,-90px) rotate(15deg) scale(.65)}to{opacity:1;transform:none}}
-.pill{display:inline-block;background:rgba(2,6,23,.78);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px;font-weight:900}
-.timerbar{height:12px;background:#020617;border-radius:999px;overflow:hidden;margin:10px 0}.timerfill{height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));transition:width .2s linear}
-.prompt{text-align:center;font-weight:900;font-size:18px;margin:8px 0;color:#fde68a}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{margin:0;background:#f8fafc;color:#111827}
-button{width:100%;border:0;border-radius:14px;padding:15px;margin:6px 0;font-size:17px;font-weight:900;touch-action:manipulation}button:active{transform:scale(.99)}
-.green{background:var(--green)!important;color:white!important}.blue{background:var(--blue)!important;color:white!important}.red{background:var(--red)!important;color:white!important}.gold{background:var(--gold)!important;color:#111827!important}
-.result{background:#020617;border-radius:16px;padding:14px;margin-top:12px;line-height:1.45;font-size:15px}.ok{border:3px solid var(--green)}.bad{border:3px solid var(--red)}
-.lesson-title{font-weight:900;color:var(--gold);font-size:18px;margin-bottom:6px}.glow{outline:4px solid var(--green);box-shadow:0 0 22px rgba(34,197,94,.75)}
-.review{margin-top:12px;background:#020617;border-radius:16px;padding:12px}.review h3{margin:0 0 8px;color:var(--gold)}.reviewItem{border-top:1px solid #334155;padding:8px 0;color:#e5e7eb}
-.settings{display:grid;gap:8px;margin-top:8px}.setting{background:#020617;border:1px solid #334155;border-radius:12px;padding:10px;color:#e5e7eb}select{width:100%;padding:10px;border-radius:10px;border:0;margin-top:6px;font:inherit}
-@media(min-width:760px){h1{font-size:31px}.actions{grid-template-columns:repeat(5,1fr)}.modegrid{grid-template-columns:repeat(4,1fr)}.settings{grid-template-columns:repeat(2,1fr)}.card{width:90px;height:128px}.center{font-size:50px}.corner{font-size:22px}.table{min-height:480px}}
+:root{color-scheme:dark;--bg:#081c16;--panel:#132822;--line:#345148;--gold:#f2d294;--green:#75e3b0;--muted:#adc4ba;--red:#ffb0ae;--white:#f7faf8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#194b39,#081c16 70%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif;padding:12px 12px max(20px,env(safe-area-inset-bottom));font-size:15px}button,select{font:inherit}button{cursor:pointer;touch-action:manipulation;border:1px solid transparent;border-radius:11px;font-weight:750;padding:11px 9px;min-height:44px;color:inherit;background:#24433a}button:disabled{opacity:.39;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:active:not(:disabled){transform:scale(.98)}[hidden]{display:none!important}a{color:var(--green)}
+.app{max-width:850px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 12px}h1{font-size:23px;line-height:1.15;margin:0;font-weight:800;letter-spacing:-.5px}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 7px}.small{font-size:13px;line-height:1.4;color:var(--muted)}.head .small{margin-top:4px}.linkbtn{border-color:var(--line);white-space:nowrap;background:transparent;font-size:13px}.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}.mode{border-color:var(--line);background:#132922;font-size:14px}.mode.active{background:var(--gold);color:#203025;border-color:var(--gold)}.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}.score>div{padding:9px 3px;background:#132822;border:1px solid var(--line);border-radius:10px;text-align:center}.score b{display:block;color:var(--gold);font-size:20px;font-variant-numeric:tabular-nums}.score span{font-size:11px;color:var(--muted)}.table{background:radial-gradient(ellipse at 50% 30%,#237e55,#0b4c36 83%);border:9px solid #513d29;outline:1px solid #96764a;border-radius:24px;box-shadow:inset 0 0 35px #032b20,0 10px 25px #03120e77;position:relative;overflow:hidden;padding:9px 10px 12px}.table:before{content:"BLACKJACK";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(24px,7vw,36px);color:#ffffff16;letter-spacing:.12em;font-weight:900;white-space:nowrap}.shoe{position:absolute;right:10px;top:12px;width:41px;height:30px;transform:rotate(-10deg);background:linear-gradient(130deg,#121e20,#566a65);border:2px solid #abbdb4;border-radius:5px;box-shadow:0 4px 6px #00150c88}.shoe:after{content:"";position:absolute;right:5px;bottom:4px;top:4px;width:11px;background:repeating-linear-gradient(0deg,#eef2dd 0 1px,#384b48 1px 2px);border-radius:2px}.area{text-align:center;position:relative}.area+.area{margin-top:9px}.label{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#e8f4eb}.row{display:flex;align-items:center;justify-content:center;gap:8px;min-height:91px;padding:5px 0}.card{width:60px;height:83px;position:relative;border-radius:7px;color:#1a2426;background:linear-gradient(145deg,#fffef8,#f1eee5);border:1px solid #fff;box-shadow:0 4px 8px #001c13aa;animation:deal .27s ease-out both;flex-shrink:0}.corner{position:absolute;top:5px;left:6px;font-size:15px;font-weight:900;line-height:.9;text-align:center}.bottom{top:auto;left:auto;right:6px;bottom:5px;transform:rotate(180deg)}.center{display:flex;align-items:center;justify-content:center;height:100%;font-size:29px}.redcard{color:#b52130}.back{background:repeating-linear-gradient(45deg,#244450 0 3px,#376471 3px 6px);border:4px solid #f3eee3}.back:after{content:"♦";position:absolute;inset:5px;display:grid;place-items:center;color:#e9dec9;font-size:30px;border:1px solid #e9dec9;border-radius:4px}.pill{display:inline-block;border-radius:999px;background:#092d22c9;padding:4px 10px;font-weight:700;font-size:13px}.tablemsg{text-align:center;color:#f5d49a;font-size:12px;font-weight:700;margin-top:9px;min-height:17px}@keyframes deal{from{opacity:0;transform:translate(85px,-65px) rotate(12deg) scale(.75)}to{opacity:1;transform:none}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;margin-top:10px}.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.actions button{background:#f1f4ec;color:#142c23;font-size:14px;padding:10px 3px}.actions #btnSUR{grid-column:1/-1;background:#472d2a;color:#ffc8bd}.actions button.glow{outline:3px solid var(--green);outline-offset:2px;background:var(--green);color:#102c20;opacity:1}.prompt{font-weight:750;color:var(--gold);margin:0 0 9px}.result{background:#0b1c17;border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:10px;line-height:1.5;min-height:80px}.result.ok{border-color:var(--green)}.result.bad{border-color:var(--red)}.result h3{color:var(--gold);margin:0 0 5px}.result.ok h3{color:var(--green)}.result.bad h3{color:var(--red)}.result p{margin:5px 0}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.primary{background:var(--green);color:#102c20}.secondary{background:#26443b;border:1px solid var(--line)}.timerbar{height:6px;border-radius:999px;background:#071c14;overflow:hidden;margin:0 0 9px}.timerfill{height:100%;width:100%;background:var(--gold);transition:width .1s linear}.tag{color:var(--muted);font-size:12px;margin-top:7px}.progress-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.progress-top h2{margin:0}.periods{display:flex;gap:5px;margin:12px 0}.periods button{flex:1;font-size:13px;border:1px solid var(--line)}.periods .active{background:var(--gold);color:#203025}.statcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.statcard{background:#0c211a;border:1px solid var(--line);border-radius:12px;padding:12px}.statcard b{font-size:25px;display:block;color:var(--gold);font-variant-numeric:tabular-nums}.section{border-top:1px solid var(--line);padding:13px 0}.section:last-child{padding-bottom:0}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.section-title b{font-size:17px}.mastery{font-size:12px;color:var(--gold);text-align:right}.mastery.good{color:var(--green)}.bar{height:7px;border-radius:999px;background:#092219;margin:8px 0;overflow:hidden}.bar span{height:100%;display:block;background:var(--green);border-radius:999px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:12px;color:var(--muted)}.metrics strong{color:var(--white);font-weight:700}.subhead{margin-top:17px;margin-bottom:8px}.daily{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.listitem{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.listitem button{font-size:12px;white-space:nowrap;padding:8px;min-height:38px}.listitem:last-child,.daily:last-child{border-bottom:0}details>summary{font-size:15px;font-weight:750;color:var(--gold);cursor:pointer;padding:2px 0}.settings{display:grid;gap:8px;margin-top:12px}.setting{display:block;border:1px solid var(--line);border-radius:11px;padding:10px;font-size:14px}.setting input{accent-color:#77e2b1;width:17px;height:17px;vertical-align:middle;margin:0 7px 0 0}.setting select{display:block;width:100%;margin-top:7px;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0b2019;color:white;font-size:16px}.danger{color:var(--red);background:#342523;border:1px solid #83534c}.notice{padding:9px 12px;background:#4a3322;color:#ffe0a4;border-radius:10px;margin-top:10px;font-size:13px}.footer{padding:10px 2px 0}.resetrow{display:flex;gap:8px;margin-top:10px}.resetrow select{flex:1;min-width:0;border:1px solid var(--line);background:#10251d;color:white;border-radius:9px;padding:8px;font-size:14px}.resetrow button{font-size:13px}.muted{color:var(--muted)}
+@media(min-width:680px){.modes{grid-template-columns:repeat(5,minmax(0,1fr))}.card{width:76px;height:104px}.row{min-height:113px}.center{font-size:39px}.corner{font-size:18px}.table{padding:14px}.settings{grid-template-columns:1fr 1fr}.statcards{grid-template-columns:repeat(4,minmax(0,1fr))}.actions{grid-template-columns:repeat(5,minmax(0,1fr))}.actions #btnSUR{grid-column:auto}.score span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-<div class="top">
-<h1>Blackjack Move Memory Game</h1>
-<div class="small">A game built to memorize the chart patterns: start slow with hints, then move to speed rounds. Missed hands go into review.</div>
-<div class="modegrid">
-<button class="mode active" id="modeAll">All Moves</button>
-<button class="mode" id="modeHard">Hard Totals</button>
-<button class="mode" id="modeSoft">Soft Hands</button>
-<button class="mode" id="modePair">Pairs</button>
-</div>
-</div>
-
-<div class="score">
-<div><b id="score">0</b>Score</div>
-<div><b id="streak">0</b>Streak</div>
-<div><b id="round">1</b>Round</div>
-<div><b id="accuracy">0%</b>Accuracy</div>
-</div>
-
-<div class="table">
-<div class="area"><div class="label">DEALER UPCARD</div><div class="row" id="dealerCards"></div><div class="pill">Dealer: <span id="dealerUp">--</span></div></div>
-<div class="area"><div class="label">YOUR HAND</div><div class="row" id="playerCards"></div><div class="pill">Hand: <span id="handLabel">--</span></div></div>
-</div>
-
-<div class="panel">
-<div class="prompt" id="prompt">Choose the correct basic-strategy move.</div>
-<div class="timerbar"><div class="timerfill" id="timerfill"></div></div>
-<button class="green" id="startBtn">Start / Next Hand</button>
-<button class="blue" id="hintBtn">Show Pattern Hint</button>
-<div class="actions">
-<button id="btnH">Hit</button>
-<button id="btnS">Stand</button>
-<button id="btnD">Double</button>
-<button id="btnP">Split</button>
-<button class="red" id="btnSUR">Surrender</button>
-</div>
-<div id="result" class="result">Press Start / Next Hand.</div>
-
+<main class="app">
+<header class="head"><div><h1>Blackjack Memory Trainer</h1><div class="small">Basic strategy · Practice only</div></div><button class="linkbtn" id="dashboardBtn">Progress ↗</button></header>
+<section id="game">
+<nav class="modes" aria-label="Training sections">
+<button class="mode" data-mode="all">All Moves</button><button class="mode" data-mode="hard">Hard Totals</button><button class="mode" data-mode="soft">Soft Hands</button><button class="mode" data-mode="pair">Pairs</button><button class="mode" data-mode="weak">Weakness Drill</button>
+</nav>
+<div class="score"><div><b id="score">0</b><span>Recall score</span></div><div><b id="streak">0</b><span>Recall streak</span></div><div><b id="round">0</b><span>Practiced</span></div><div><b id="accuracy">—</b><span>Recall accuracy</span></div></div>
+<div class="table"><div class="shoe" aria-hidden="true"></div><div class="area"><div class="label">DEALER</div><div class="row" id="dealerCards"></div><div class="pill">Upcard: <span id="dealerUp">—</span></div></div><div class="area"><div class="label">YOUR HAND</div><div class="row" id="playerCards"></div><div class="pill" id="handLabel">—</div></div><div class="tablemsg" id="tableMsg" role="status">Get ready</div></div>
+<section class="panel">
+<div id="prompt" class="prompt">Choose the correct move.</div>
+<div class="timerbar" id="timerBar" hidden><div class="timerfill" id="timerfill"></div></div>
+<div class="actions"><button id="btnH" data-move="H">Hit</button><button id="btnS" data-move="S">Stand</button><button id="btnD" data-move="D">Double</button><button id="btnP" data-move="P">Split</button><button id="btnSUR" data-move="SUR">Surrender</button></div>
+<div id="result" class="result" aria-live="polite">Dealing...</div>
+<div class="buttons"><button class="secondary" id="hintBtn">Show Pattern Hint</button><button class="primary" id="startBtn">Next Hand</button></div>
+<div class="tag" id="modeTag"></div>
+</section>
+<section class="panel"><h3>Missed-hand review</h3><div class="small">Replay patterns you missed until you can recall them without help.</div><div id="reviewList"></div><button class="secondary" id="reviewBtn" style="width:100%;margin-top:9px">Practice weak hands</button></section>
+<details class="panel" id="config"><summary>Training & table settings</summary>
 <div class="settings">
-<label class="setting"><input type="checkbox" id="teachingMode" checked> Teach after every answer</label>
-<label class="setting"><input type="checkbox" id="speedMode"> Speed mode: 8-second timer</label>
-<label class="setting"><input type="checkbox" id="surrenderOn"> Include surrender if table offers it</label>
-<label class="setting">Dealer rule<select id="dealerRule"><option value="S17" selected>Dealer stands on all 17s</option><option value="H17">Dealer hits soft 17</option></select></label>
+<label class="setting"><input type="checkbox" id="teachingMode" checked>Teaching mode<div class="small">Show the rule before answering. Guided results do not count toward mastery.</div></label>
+<label class="setting"><input type="checkbox" id="speedMode">Speed drill<div class="small">8 seconds per unassisted attempt. Timeout counts as a miss.</div></label>
+<label class="setting">Dealer rule<select id="dealerRule"><option value="S17">Stands on soft 17</option><option value="H17">Hits soft 17</option></select></label>
+<label class="setting"><input type="checkbox" id="dasOn">Double after split (DAS)</label>
+<label class="setting"><input type="checkbox" id="surrenderOn">Late surrender offered</label>
+<label class="setting">Blackjack payout<select id="bjPayout"><option>3:2</option><option>6:5</option></select></label>
 </div>
-
-<div class="review">
-<h3>Missed-Hand Review</h3>
-<div id="reviewList" class="small">Missed hands will appear here so you know what to drill.</div>
-</div>
-</div>
-</div>
-
+<p class="small">Strategy assumes 4–8 decks, dealer checks for blackjack, and doubling on any initial two cards. Hard Rock's guide describes both dealer rules and payout options but doesn't settle DAS or surrender; confirm your actual table. Double-deck games require a different chart. Payout is informational here.</p><p class="small"><a href="https://playersedge.org/assets/pdf/blackjack.pdf" target="_blank" rel="noopener">Hard Rock guide</a> · <a href="https://wizardofodds.com/games/blackjack/strategy/4-decks/" target="_blank" rel="noopener">Multi-deck strategy</a> · <a href="https://wizardofodds.com/games/blackjack/surrender/" target="_blank" rel="noopener">Surrender reference</a></p>
+</details>
+</section>
+<section id="progress" hidden>
+<div class="panel"><div class="progress-top"><h2>Training progress</h2><button class="linkbtn" id="backBtn">Back to game</button></div><div class="small" id="profileLabel" style="margin-top:8px"></div>
+<div class="periods" aria-label="Statistics period"><button data-period="all" class="active">Lifetime</button><button data-period="today">Today</button><button data-period="week">Last 7 days</button></div>
+<div class="statcards" id="overview"></div>
+<div class="subhead"><h3>Section mastery</h3><div class="small">Based on lifetime unaided first attempts for these table rules. Minimum 100 recall attempts per section; 95% correct to master.</div></div>
+<div id="sections"></div></div>
+<section class="panel"><h3>Daily history <span class="small">(last 14 active days)</span></h3><div id="history"></div></section>
+<section class="panel"><h3>Focus areas</h3><div class="small">Patterns ranked by unresolved unaided mistakes for these table rules.</div><div id="weakList"></div><button id="weakBtn" class="primary" style="width:100%;margin-top:9px">Start weakness drill</button></section>
+<details class="panel"><summary>Reset progress</summary><p class="small">Reset one section for the current rules or delete all saved practice across every rules profile. This cannot be undone.</p><div class="resetrow"><select id="resetSection"><option value="hard">Hard Totals</option><option value="soft">Soft Hands</option><option value="pair">Pairs</option></select><button id="resetOne" class="danger">Reset section</button></div><button id="resetAll" class="danger" style="width:100%;margin-top:8px">Reset all progress</button></details>
+</section>
+<div class="notice" id="saveWarning" hidden>Progress could not be saved on this device. Keep this page open to retain this session, and check that browser storage is available.</div>
+<div class="footer small" id="saveStatus">Progress saves on this device. Use this trainer for practice away from the casino table.</div>
+</main>
 <script>
 (function(){
-var dealerCards=["2","3","4","5","6","7","8","9","10","A"],suits=["♠","♥","♦","♣"];
-var mode="all",cur=null,score=0,streak=0,round=1,right=0,total=0,misses=[],timer=null,timeLeft=8;
-
-var hard={17:["S","S","S","S","S","S","S","S","S","S"],16:["S","S","S","S","S","H","H","H","H","H"],15:["S","S","S","S","S","H","H","H","H","H"],14:["S","S","S","S","S","H","H","H","H","H"],13:["S","S","S","S","S","H","H","H","H","H"],12:["H","H","S","S","S","H","H","H","H","H"],11:["D","D","D","D","D","D","D","D","D","D"],10:["D","D","D","D","D","D","D","D","H","H"],9:["H","D","D","D","D","H","H","H","H","H"],8:["H","H","H","H","H","H","H","H","H","H"]};
-var soft={"A,9":["S","S","S","S","S","S","S","S","S","S"],"A,8":["S","S","S","S","D","S","S","S","S","S"],"A,7":["D","D","D","D","D","S","S","H","H","H"],"A,6":["H","D","D","D","D","H","H","H","H","H"],"A,5":["H","H","D","D","D","H","H","H","H","H"],"A,4":["H","H","D","D","D","H","H","H","H","H"],"A,3":["H","H","H","D","D","H","H","H","H","H"],"A,2":["H","H","H","D","D","H","H","H","H","H"]};
-var pair={"A,A":["P","P","P","P","P","P","P","P","P","P"],"T,T":["S","S","S","S","S","S","S","S","S","S"],"9,9":["P","P","P","P","P","S","P","P","S","S"],"8,8":["P","P","P","P","P","P","P","P","P","P"],"7,7":["P","P","P","P","P","P","H","H","H","H"],"6,6":["H","P","P","P","P","H","H","H","H","H"],"5,5":["D","D","D","D","D","D","D","D","H","H"],"4,4":["H","H","H","H","H","H","H","H","H","H"],"3,3":["H","H","P","P","P","P","H","H","H","H"],"2,2":["H","H","P","P","P","P","H","H","H","H"]};
-var sur={16:{"9":1,"10":1,"A":1},15:{"10":1}};
-
-function id(x){return document.getElementById(x)}function ri(a){return a[Math.floor(Math.random()*a.length)]}function nm(m){return{H:"Hit",S:"Stand",D:"Double",P:"Split",SUR:"Surrender"}[m]||m}
-function suit(){return ri(suits)}function chtml(r,s){var lab=r=="T"?"10":r,cl=(s=="♥"||s=="♦")?"redcard":"blackcard";return'<div class="card '+cl+'"><div class="corner">'+lab+'<br>'+s+'</div><div class="center">'+s+'</div></div>'}
-function render(where,cards){var h="";cards.forEach(c=>h+=chtml(c.r,c.s));id(where).innerHTML=h}
-function makeHard(){var combos={8:[["5","3"],["6","2"],["4","4"]],9:[["7","2"],["6","3"],["5","4"]],10:[["8","2"],["7","3"],["6","4"],["5","5"]],11:[["9","2"],["8","3"],["7","4"],["6","5"]],12:[["10","2"],["9","3"],["8","4"],["7","5"]],13:[["10","3"],["9","4"],["8","5"],["7","6"]],14:[["10","4"],["9","5"],["8","6"]],15:[["10","5"],["9","6"],["8","7"]],16:[["10","6"],["9","7"],["8","8"]],17:[["10","7"],["9","8"]]};var t=Math.floor(Math.random()*10)+8,co=ri(combos[t]);var a=co[0]=="10"?"T":co[0],b=co[1]=="10"?"T":co[1];return{type:"hard",total:t,display:"Hard "+t,cards:[{r:a,s:suit()},{r:b,s:suit()}]}}
-function makeSoft(){var low=ri(["2","3","4","5","6","7","8","9"]);return{type:"soft",key:"A,"+low,display:"A "+low,cards:[{r:"A",s:suit()},{r:low,s:suit()}]}}
-function makePair(){var rank=ri(["A","T","9","8","7","6","5","4","3","2"]);return{type:"pair",key:rank+","+rank,rank:rank,display:(rank=="T"?"10":rank)+" "+(rank=="T"?"10":rank),cards:[{r:rank,s:suit()},{r:rank,s:suit()}]}}
-function make(){if(mode=="hard")return makeHard();if(mode=="soft")return makeSoft();if(mode=="pair")return makePair();var r=Math.random();return r<.34?makeHard():r<.67?makeSoft():makePair()}
-function best(h,d){var i=dealerCards.indexOf(d);if(id("surrenderOn").checked&&h.type=="hard"&&sur[h.total]&&sur[h.total][d])return"SUR";if(h.type=="pair")return pair[h.key][i];if(h.type=="soft"){var m=soft[h.key][i];if(id("dealerRule").value=="H17"&&h.key=="A,8"&&d=="6")m="D";return m}return hard[Math.max(8,Math.min(17,h.total))][i]}
-function next(){stopTimer();clearGlow();var h=make(),d=ri(dealerCards);cur={hand:h,dealer:d,move:best(h,d)};render("playerCards",h.cards);render("dealerCards",[{r:d=="10"?"T":d,s:suit()}]);id("dealerUp").textContent=d;id("handLabel").textContent=h.display;id("result").className="result";id("result").innerHTML=id("teachingMode").checked?hintText()+"<br><br><b>Choose the move.</b>":"Choose the move.";id("prompt").textContent="What is the correct move?";if(id("speedMode").checked)startTimer()}
-function answer(x){if(!cur)return;stopTimer();total++;var m=cur.move;if(x==m){right++;streak++;score+=10+Math.min(streak,10)*2;id("result").className="result ok";id("result").innerHTML="✅ Correct: <b>"+nm(m)+"</b><br><br>"+hintText()}else{streak=0;misses.unshift(cur.hand.display+" vs "+cur.dealer+" → "+nm(m));misses=misses.slice(0,8);id("result").className="result bad";id("result").innerHTML="❌ Wrong. Correct answer: <b>"+nm(m)+"</b><br><br>"+hintText()+"<br><br>Now tap the correct button: <b>"+nm(m)+"</b>.";glow(m)}round++;stats();review()}
-function hintText(){if(!cur)return"";var h=cur.hand,d=cur.dealer,m=cur.move,cat="",why="";if(m=="SUR"){cat="Late surrender";why="Hard "+h.total+" vs "+d+" is a surrender spot only if the table offers it."}else if(h.type=="pair"){cat="Pair pattern";why=m=="P"?"Split this pair against this dealer card.":"Do not split; play it as the stronger total."}else if(h.type=="soft"){cat="Soft-total pattern";why=m=="D"?"Soft hand double: Ace protects you.":m=="S"?"Soft hand stand: already strong enough.":"Soft hand hit: needs improvement."}else{cat="Hard-total pattern";why=m=="S"?"Stand because dealer has bust risk.":m=="D"?"Double because your total is strong here.":"Hit because your hand is too weak."}return'<div class="lesson-title">'+cat+'</div><b>Memorize:</b> '+h.display+' vs dealer '+d+' = <b>'+nm(m)+'</b><br><b>Why:</b> '+why}
-function stats(){id("score").textContent=score;id("streak").textContent=streak;id("round").textContent=round;id("accuracy").textContent=total?Math.round(right/total*100)+"%":"0%"}
-function review(){id("reviewList").innerHTML=misses.length?misses.map(x=>'<div class="reviewItem">'+x+'</div>').join(""):"Missed hands will appear here so you know what to drill."}
-function startTimer(){timeLeft=8;id("timerfill").style.width="100%";timer=setInterval(function(){timeLeft-=.2;id("timerfill").style.width=Math.max(0,timeLeft/8*100)+"%";if(timeLeft<=0){stopTimer();answer("TIME")}},200)}
-function stopTimer(){if(timer){clearInterval(timer);timer=null}id("timerfill").style.width="100%"}
-function clearGlow(){["H","S","D","P","SUR"].forEach(c=>id("btn"+c).classList.remove("glow"))}function glow(m){clearGlow();id("btn"+m).classList.add("glow")}
-function setMode(m,btn){mode=m;["modeAll","modeHard","modeSoft","modePair"].forEach(x=>id(x).classList.remove("active"));id(btn).classList.add("active");next()}
-function bind(){id("startBtn").onclick=next;id("hintBtn").onclick=function(){if(cur){id("result").className="result";id("result").innerHTML=hintText();glow(cur.move)}};[["H","btnH"],["S","btnS"],["D","btnD"],["P","btnP"],["SUR","btnSUR"]].forEach(x=>id(x[1]).onclick=function(){answer(x[0])});id("modeAll").onclick=function(){setMode("all","modeAll")};id("modeHard").onclick=function(){setMode("hard","modeHard")};id("modeSoft").onclick=function(){setMode("soft","modeSoft")};id("modePair").onclick=function(){setMode("pair","modePair")};next()}
-if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",bind);else bind();
+"use strict";
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const CATS=["hard","soft","pair"], LABEL={hard:"Hard Totals",soft:"Soft Hands",pair:"Pairs",all:"All Moves",weak:"Weakness Drill"}, MOVES={H:"Hit",S:"Stand",D:"Double",P:"Split",SUR:"Surrender"}, DEALERS=["2","3","4","5","6","7","8","9","10","A"], SUITS=["♠","♥","♦","♣"];
+const KEY="blackjack-memory-progress-v2", DEFAULT={teaching:true,speed:false,rule:"S17",das:false,surrender:false,payout:"3:2"};
+let store={settings:{...DEFAULT},events:[]}, saveOK=true;
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.events)){store.events=s.events.filter(e=>e&&CATS.includes(e.c)&&typeof e.k==="string"&&typeof e.d==="string"&&typeof e.p==="string"&&typeof e.t==="string"&&Object.prototype.hasOwnProperty.call(MOVES,e.m)&&typeof e.a==="boolean"&&typeof e.g==="boolean"&&Number.isFinite(e.ms));store.settings={...DEFAULT,...s.settings}}}catch(e){saveOK=false}
+if(!["S17","H17"].includes(store.settings.rule))store.settings.rule="S17";
+if(!["3:2","6:5"].includes(store.settings.payout))store.settings.payout="3:2";
+for(const k of ["teaching","speed","das","surrender"])store.settings[k]=!!store.settings[k];
+if(store.settings.speed)store.settings.teaching=false;
+let mode="all",cur=null,phase="idle",period="all",token=0,timer=null,started=0,elapsed=0,running=false,screen="game";
+const rules=()=>store.settings, profile=()=>[rules().rule,rules().das?1:0,rules().surrender?1:0].join("|");
+const day=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));saveOK=true}catch(e){saveOK=false}$("saveWarning").hidden=saveOK;$("saveStatus").textContent=saveOK?"Progress saved on this device. Use the trainer away from the casino table.":"Practice continues, but progress is not saved."}
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const val=r=>r==="A"?11:r==="T"?10:Number(r);
+const displayRank=r=>r==="T"?"10":r;
+function makeCard(r){return {rank:r==="T"?pick(["10","J","Q","K"]):r,suit:pick(SUITS)}}
+const HARD={};for(let a=2;a<=10;a++)for(let b=a+1;b<=10;b++){const t=a+b;(HARD[t]||(HARD[t]=[])).push([a===10?"T":String(a),b===10?"T":String(b)])}
+const RANKS=["A","2","3","4","5","6","7","8","9","T"];
+function hand(c,k){let ranks,label,total;if(c==="hard"){total=Number(k);ranks=pick(HARD[total]);label="Hard "+total}else if(c==="soft"){ranks=["A",String(k)];total=11+Number(k);label="Soft "+total+" (A + "+k+")"}else{ranks=[k,k];total=k==="A"?12:val(k)*2;label="Pair of "+displayRank(k)+"s"}let cards=ranks.map(makeCard);if(c==="pair"&&k==="T")cards[1].rank=cards[0].rank;return{c,k:String(k),ranks,total,label,cards}}
+function hardMove(t,d,r){let n=d==="A"?11:Number(d);if(t<=8)return"H";if(t===9)return n>=3&&n<=6?"D":"H";if(t===10)return n<=9?"D":"H";if(t===11)return n!==11||r.rule==="H17"?"D":"H";if(t===12)return n>=4&&n<=6?"S":"H";if(t<=16)return n<=6?"S":"H";return"S"}
+function pairSplit(k,d,r){let n=d==="A"?11:Number(d);if(k==="A"||k==="8")return true;if(k==="T"||k==="5")return false;if(k==="9")return n<=6||n===8||n===9;if(k==="7")return n<=7;if(k==="6")return n>=(r.das?2:3)&&n<=6;if(k==="4")return r.das&&(n===5||n===6);return n>=(r.das?2:4)&&n<=7}
+function strategy(h,d,r){const n=d==="A"?11:Number(d), h17=r.rule==="H17";if(h.c==="pair"){if(r.surrender&&h17&&h.k==="8"&&d==="A")return"SUR";if(pairSplit(h.k,d,r))return"P";return hardMove(h.total,d,r)}
+if(h.c==="soft"){const t=h.total;if(t===20)return"S";if(t===19)return h17&&n===6?"D":"S";if(t===18){if(n>=(h17?2:3)&&n<=6)return"D";return n<=8?"S":"H"}if(t===17)return n>=3&&n<=6?"D":"H";if(t>=15)return n>=4&&n<=6?"D":"H";return n===5||n===6?"D":"H"}
+if(r.surrender&&((h.total===16&&n>=9)||(h.total===15&&(n===10||(h17&&n===11)))||(h.total===17&&h17&&n===11)))return"SUR";return hardMove(h.total,d,r)}
+function rangeFor(c,k){const h=hand(c,k), groups={};for(const d of DEALERS){const m=strategy(h,d,rules());(groups[m]||(groups[m]=[])).push(d)}return groups}
+function compress(a){if(!a||!a.length)return"—";let out=[],start=0;for(let i=1;i<=a.length;i++){if(i<a.length&&DEALERS.indexOf(a[i])===DEALERS.indexOf(a[i-1])+1)continue;let run=a.slice(start,i);out.push(run.length>=3?run[0]+"–"+run[run.length-1]:run.join(", "));start=i}return out.join("; ")}
+function lesson(){const h=cur.h,d=cur.d,m=cur.m,r=rules(), groups=rangeFor(h.c,h.k);let why;
+if(m==="SUR")why="Under these rules this opening hand is a late-surrender case after the dealer checks for blackjack. If surrender is unavailable, "+MOVES[strategy(h,d,{...r,surrender:false})].toLowerCase()+" instead.";
+else if(m==="P")why=h.k==="A"?"An ace can start a stronger separate hand.":h.k==="8"?"Two eights otherwise make hard 16; splitting avoids starting with that total.":h.k==="9"?"Remember the nines exception: keep 18 against 7, 10 or ace.":"The pair chart favors two separate starting hands against these upcards"+(["2","3","4","6"].includes(h.k)?" with the selected DAS rule.":".");
+else if(h.c==="pair")why="The pair does not qualify for splitting. Treat it as hard "+h.total+" and apply the total rule.";
+else if(m==="S")why=h.total>=17?"Keep your current total rather than taking an unnecessary card.":h.c==="soft"?"Your flexible total is worth keeping against this upcard.":"For this stiff total, the chart favors letting the dealer play out rather than risking another card.";
+else if(m==="D")why=h.c==="soft"?"The ace can fall from 11 to 1 after another card. Remember this specific doubling range.":"The opening total is a favorable one-card drawing situation under these table rules.";
+else why=h.c==="soft"?"You can draw without busting because an ace can count as 1.":"The chart favors improving this hand with another card.";
+if(m==="D")why+=" If doubling is unavailable, "+(h.c==="soft"&&h.total>=18?"stand":"hit")+".";
+return '<h3>'+MOVES[m]+' · '+esc(h.label)+'</h3><p><b>Memorize:</b> '+esc(h.label)+' vs '+d+' → <b>'+MOVES[m]+'</b>.</p><p><b>Pattern:</b> '+Object.keys(groups).map(a=>MOVES[a]+" "+compress(groups[a])).join(" · ")+'.</p><p class="small">'+esc(why)+'</p>'}
+function eventList(){return store.events.filter(e=>e.p===profile())}
+function stat(es){let n=0,correct=0,guided=0,guidedCorrect=0,best=0,streak=0,score=0,time=0;for(const e of es){if(e.g){guided++;if(e.a)guidedCorrect++;continue}n++;if(e.a){correct++;streak++;best=Math.max(best,streak);score+=10+Math.min(streak,10)*2;time+=Math.max(0,e.ms)}else streak=0}return{n,correct,guided,guidedCorrect,best,streak,score,time,attempts:es.length,wrong:n-correct}}
+function pct(n,d){return d?Math.round(n/d*100)+"%":"—"}
+function avg(s){return s.correct?(s.time/s.correct/1000).toFixed(1)+"s":"—"}
+function patternKey(c,k,d){return [c,k,d].join("|")}
+function patternRecords(){const map=new Map();for(const e of eventList()){const key=patternKey(e.c,e.k,e.d);let p=map.get(key);if(!p){p={key,c:e.c,k:e.k,d:e.d,miss:0,recent:0,remaining:0,n:0};map.set(key,p)}if(!e.a){p.recent++;if(!e.g){p.miss++;p.remaining+=2}else p.remaining=Math.max(p.remaining,1)}else if(!e.g){p.remaining=Math.max(0,p.remaining-1)}if(!e.g)p.n++}return Array.from(map.values()).filter(p=>p.remaining>0).sort((a,b)=>b.remaining-a.remaining||b.miss-a.miss)}
+function pickPattern(){let list=patternRecords();if(cur&&list.length>1)list=list.filter(p=>p.key!==patternKey(cur.h.c,cur.h.k,cur.d));if(!list.length)return null;let weight=list.reduce((a,p)=>a+Math.min(10,p.remaining),0),x=Math.random()*weight;for(const p of list){x-=Math.min(10,p.remaining);if(x<0)return p}return list[0]}
+function fresh(){let c=CATS.includes(mode)?mode:pick(CATS), k=c==="hard"?String(pick(Object.keys(HARD))):c==="soft"?String(pick([2,3,4,5,6,7,8,9])):pick(RANKS),d=pick(DEALERS);return{c,k,d}}
+function cardEl(c,back){let el=document.createElement("div");el.className="card"+(back?" back":(["♥","♦"].includes(c.suit)?" redcard":""));if(back){el.setAttribute("aria-label","Dealer hidden card")}else{el.setAttribute("aria-label",c.rank+" "+c.suit);el.innerHTML='<div class="corner">'+c.rank+'<br>'+c.suit+'</div><div class="center">'+c.suit+'</div><div class="corner bottom">'+c.rank+'<br>'+c.suit+'</div>'}return el}
+function control(){const locked=phase==="dealing"||phase==="retry";all(".mode").forEach(b=>{b.disabled=locked;b.classList.toggle("active",b.dataset.mode===mode);b.setAttribute("aria-pressed",b.dataset.mode===mode)});all(".setting input,.setting select").forEach(b=>b.disabled=locked);
+all("[data-move]").forEach(b=>{const legal=b.dataset.move!=="P"||cur?.h.c==="pair";b.disabled=!legal||!(phase==="question"||phase==="retry")||(phase==="retry"&&b.dataset.move!==cur.m);if(b.dataset.move==="SUR"){b.hidden=!rules().surrender}});
+$("startBtn").disabled=locked;$("startBtn").textContent=phase==="done"?"Next Hand":"Deal New Hand";$("hintBtn").disabled=phase!=="question";$("reviewBtn").disabled=locked;$("weakBtn").disabled=locked;all("#reviewList button,#weakList button").forEach(b=>b.disabled=locked);
+$("modeTag").textContent=(cur?.guided?"Guided practice":"Unaided recall")+" · "+rules().rule+(rules().das?" · DAS":" · No DAS")+(rules().surrender?" · Late surrender":"");$("timerBar").hidden=!rules().speed||phase!=="question"||!!cur?.guided}
+function stopClock(){if(running){elapsed+=performance.now()-started;running=false}if(timer!==null){clearInterval(timer);timer=null}}
+function runClock(){if(phase!=="question"||document.hidden||screen!=="game"||running)return;started=performance.now();running=true;if(rules().speed&&!cur.guided){timer=setInterval(()=>{let remain=Math.max(0,8000-(elapsed+performance.now()-started));$("timerfill").style.width=(remain/80)+"%";if(remain===0)answer("TIME")},100)}}
+function resetResult(html,kind=""){$("result").className="result"+(kind?" "+kind:"");$("result").innerHTML=html}
+function glow(m){all("[data-move]").forEach(b=>b.classList.toggle("glow",b.dataset.move===m))}
+function delay(ms){return new Promise(resolve=>setTimeout(resolve,matchMedia("(prefers-reduced-motion: reduce)").matches?0:ms))}
+async function next(force){if(phase==="retry"||phase==="dealing")return;stopClock();let p=force||(mode==="weak"?pickPattern():null)||fresh();const h=hand(p.c,p.k);cur={h,d:p.d,m:strategy(h,p.d,rules()),guided:rules().teaching&&!rules().speed,profile:profile()};let own=++token;phase="dealing";elapsed=0;$("timerfill").style.width="100%";glow("");$("playerCards").innerHTML="";$("dealerCards").innerHTML="";$("dealerUp").textContent="—";$("handLabel").textContent="—";$("tableMsg").textContent="Dealing cards…";$("prompt").textContent="Dealer is dealing";resetResult("Wait for your cards.");control();
+const dealerCard=makeCard(p.d==="10"?"T":p.d);for(const [where,card,back] of [["playerCards",h.cards[0],false],["dealerCards",dealerCard,false],["playerCards",h.cards[1],false],["dealerCards",null,true]]){await delay(175);if(own!==token)return;$(where).appendChild(cardEl(card,back))}
+if(own!==token)return;$("dealerUp").textContent=p.d;$("handLabel").textContent=h.label;$("tableMsg").textContent=mode==="weak"&&p.remaining?"Reviewing a missed pattern":"Your decision";phase="question";$("prompt").textContent="What is the correct move?";resetResult(cur.guided?lesson()+'<p><b>Choose the move above to practice.</b></p>':"Choose a move from memory. Use the hint if you get stuck.");if(cur.guided)glow(cur.m);control();runClock()}
+function answer(x){if(!cur||!["question","retry"].includes(phase))return;if(phase==="retry"){if(x!==cur.m)return;phase="done";$("prompt").textContent="Correction complete";$("tableMsg").textContent="Ready for the next hand";resetResult("<h3>Corrected!</h3>"+lesson()+"<p class='small'>Your first attempt remains a miss. Now deal the next hand.</p>","ok");control();return}
+stopClock();const ok=x===cur.m;store.events.push({p:cur.profile,c:cur.h.c,k:cur.h.k,d:cur.d,t:day(),m:cur.m,a:ok,g:cur.guided,ms:Math.round(elapsed),mode});save();phase=ok?"done":"retry";glow(cur.m);if(ok){$("tableMsg").textContent="Correct decision";$("prompt").textContent="Correct!";resetResult("<h3>Correct — "+MOVES[cur.m]+"</h3>"+lesson()+"<p class='small'>"+(cur.guided?"Guided practice recorded. Try unaided recall to measure mastery.":"First-attempt recall recorded.")+"</p>","ok")}else{$("tableMsg").textContent="Try the highlighted move";$("prompt").textContent=x==="TIME"?"Time expired — correct the hand":"Not quite — correct the hand";resetResult("<h3>"+(x==="TIME"?"Time expired":"Incorrect")+": choose "+MOVES[cur.m]+"</h3>"+lesson()+"<p><b>Tap "+MOVES[cur.m]+" above before moving on.</b></p>","bad")}
+refresh();control()}
+function hint(){if(phase!=="question")return;cur.guided=true;stopClock();resetResult(lesson()+"<p><b>Choose the highlighted move.</b></p>");glow(cur.m);control()}
+function setMode(m,force){if(phase==="retry"||phase==="dealing")return;mode=m;show("game");next(force)}
+function overviewStats(es){const s=stat(es);const cells=[["Recall accuracy",pct(s.correct,s.n)],["Total practiced",s.attempts],["Guided attempts",s.guided],["Guided accuracy",pct(s.guidedCorrect,s.guided)],["Avg correct recall",avg(s)],["Recall misses",s.wrong]];$("overview").innerHTML=cells.map(([name,v])=>'<div class="statcard"><b>'+v+'</b><span class="small">'+name+'</span></div>').join("")}
+function mastery(s){if(s.n<100)return s.n+" / 100 recall attempts";let a=s.correct/s.n;return a>=.95?"Mastered":a>=.85?"Proficient":a>=.70?"Developing":"Beginner"}
+function sectionStats(es,lifetime){$("sections").innerHTML=CATS.map(c=>{const s=stat(es.filter(e=>e.c===c)), life=stat(lifetime.filter(e=>e.c===c)), pa=s.n?100*s.correct/s.n:0;return '<div class="section"><div class="section-title"><b>'+LABEL[c]+'</b><span class="mastery '+(mastery(life)==="Mastered"?"good":"")+'">'+mastery(life)+'</span></div><div class="bar"><span style="width:'+pa+'%"></span></div><div class="metrics"><span>Recall accuracy <strong>'+pct(s.correct,s.n)+'</strong></span><span>Practiced <strong>'+s.attempts+'</strong></span><span>Unaided <strong>'+s.correct+'/'+s.n+'</strong></span><span>Recall misses <strong>'+s.wrong+'</strong></span><span>Guided <strong>'+s.guided+'</strong></span><span>Best recall streak <strong>'+s.best+'</strong></span><span>Avg correct recall <strong>'+avg(s)+'</strong></span><span>Guided accuracy <strong>'+pct(s.guidedCorrect,s.guided)+'</strong></span></div></div>'}).join("")}
+function history(es){let days=[...new Set(es.map(e=>e.t))].sort().reverse().slice(0,14);$("history").innerHTML=days.length?days.map(d=>{let s=stat(es.filter(e=>e.t===d));return '<div class="daily"><span>'+esc(d)+'</span><span>'+s.attempts+' practiced · '+s.n+' unaided · '+pct(s.correct,s.n)+' recall</span></div>'}).join(""):'<p class="small">Practice to begin your daily history.</p>'}
+function lists(){const patterns=patternRecords();for(const [id,max] of [["reviewList",5],["weakList",10]]){$(id).innerHTML="";if(!patterns.length){$(id).innerHTML='<p class="small">No unresolved mistakes yet.</p>';continue}for(const p of patterns.slice(0,max)){const h=hand(p.c,p.k), m=strategy(h,p.d,rules()), el=document.createElement("div");el.className="listitem";const label=document.createElement("div");label.innerHTML='<b>'+esc(h.label)+' vs '+p.d+'</b><div class="small">'+MOVES[m]+' · '+p.remaining+' recall repetitions needed</div>';const b=document.createElement("button");b.className="secondary";b.textContent="Replay";b.onclick=()=>setMode("weak",p);el.append(label,b);$(id).append(el)}}}
+function dashboard(){const lifetime=eventList();let es=lifetime;if(period==="today")es=lifetime.filter(e=>e.t===day());if(period==="week"){let d=new Date();d.setDate(d.getDate()-6);es=lifetime.filter(e=>e.t>=day(d))}$("profileLabel").textContent="Current rules: "+rules().rule+" · "+(rules().das?"DAS":"No DAS")+" · "+(rules().surrender?"Late surrender":"No surrender")+". Progress for each rule combination is kept separately.";overviewStats(es);sectionStats(es,lifetime);history(lifetime);all("[data-period]").forEach(b=>{b.classList.toggle("active",b.dataset.period===period);b.setAttribute("aria-pressed",b.dataset.period===period)})}
+function refresh(){let s=stat(eventList());$("score").textContent=s.score;$("streak").textContent=s.streak;$("round").textContent=s.attempts;$("accuracy").textContent=pct(s.correct,s.n);lists();dashboard()}
+function show(which){if(which==="progress"){stopClock();screen=which}else{screen=which;runClock()}$("game").hidden=which!=="game";$("progress").hidden=which!=="progress";$("dashboardBtn").hidden=which==="progress";refresh();control();window.scrollTo(0,0)}
+function applySettings(){const r=rules();$("teachingMode").checked=r.teaching;$("speedMode").checked=r.speed;$("dealerRule").value=r.rule;$("dasOn").checked=r.das;$("surrenderOn").checked=r.surrender;$("bjPayout").value=r.payout}
+function settingsChanged(e){if(phase==="retry"||phase==="dealing"){applySettings();return}const r=rules(),id=e.target.id;if(id==="teachingMode"){r.teaching=e.target.checked;if(r.teaching)r.speed=false}else if(id==="speedMode"){r.speed=e.target.checked;if(r.speed)r.teaching=false}else if(id==="dealerRule")r.rule=e.target.value;else if(id==="dasOn")r.das=e.target.checked;else if(id==="surrenderOn")r.surrender=e.target.checked;else r.payout=e.target.value;applySettings();save();refresh();next()}
+function resetProgress(c){if(phase==="retry"||phase==="dealing"){alert("Finish the current correction or deal first.");return}if(!confirm(c?"Reset "+LABEL[c]+" for this rules profile?":"Delete all saved blackjack practice?"))return;store.events=c?store.events.filter(e=>e.p!==profile()||e.c!==c):[];save();refresh();control()}
+all("[data-move]").forEach(b=>b.onclick=()=>answer(b.dataset.move));all("[data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));all("[data-period]").forEach(b=>b.onclick=()=>{period=b.dataset.period;dashboard()});
+$("hintBtn").onclick=hint;$("startBtn").onclick=()=>next();$("dashboardBtn").onclick=()=>show("progress");$("backBtn").onclick=()=>show("game");$("reviewBtn").onclick=$("weakBtn").onclick=()=>setMode("weak");$("resetOne").onclick=()=>resetProgress($("resetSection").value);$("resetAll").onclick=()=>resetProgress();all(".setting input,.setting select").forEach(b=>b.onchange=settingsChanged);document.addEventListener("visibilitychange",()=>{if(document.hidden)stopClock();else runClock()});
+applySettings();save();refresh();next();
 })();
 </script>
-</body>
-</html>
+</body></html>
